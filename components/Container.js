@@ -29,13 +29,28 @@ const Container = (props) => {
     margin: "18px 2px 0px 76px",
     borderRadius: "9px",
   };
+  function handleOver1(e) {
+    document.getElementById("border1").style.borderColor = "#1e90ff";
+    document.getElementById("button1").style.background = "#1e90ff";
+    document.getElementById("button1").style.color = "white";
+  }
+  function handleLeave1(e) {
+    document.getElementById("border1").style.borderColor = "#ebebeb";
+    document.getElementById("button1").style.background = "white";
+    document.getElementById("button1").style.color = "#1e90ff";
+  }
 
   return (
     <>
-      <div style={mystyle}>
+      <div
+        style={mystyle}
+        onMouseEnter={handleOver1}
+        onMouseLeave={handleLeave1}
+      >
         <div className=" bg-white rounded-l-3xl rounded-tr-3xl rounded-br-3xl pb-6 shadow-lg mt-[20px] ">
           <div
-            className="icon px-10   rounded-full mr-[70px]  ml-[70px] mb-[20px] pt-[30px] pb-[04px] "
+            className="icon px-10  rounded-full  mr-[70px]  ml-[70px] mb-[20px] pt-[30px] pb-[04px]  border hover:border-sky-500"
+            id="border1"
             style={icons}
           >
             <img
@@ -48,7 +63,10 @@ const Container = (props) => {
             Lorem ipsum dolor sit amet consectetur, adipisicing elit. Corrupti
             rem odio, cum quam
           </div>
-          <div className="  w-[120px] h-[43px] shadow-xl pl-[19px] pt-2   mt-[18px] mr-[20px] ml-[76px] rounded-lg  bg-white hover:bg-blue-500 text-blue-400 hover:text-white ">
+          <div
+            className="  w-[120px] h-[43px] shadow-xl pl-[19px] pt-2   mt-[18px] mr-[20px] ml-[76px] rounded-lg  bg-white hover:bg-blue-500 text-blue-400 hover:text-white "
+            id="button1"
+          >
             <a className="font-semibold  " href="VIEW MORE">
               {" "}
               view more
